@@ -1,0 +1,2759 @@
+{
+ "move": {
+  "tariff": "surcharge_protect",
+  "spearhead": "sea",
+  "surcharge_pct": 10
+ },
+ "move_text": "Add a 10% surcharge to US separator orders, but honour price protection for the 4 customers who asked. Put the whole EUR 6M 2027 spearhead budget into Southeast Asia (the sales director's proposal).",
+ "seed": 1,
+ "scan": [
+  {
+   "id": "protection-meets-renewal",
+   "severity": "high",
+   "title": "2 of the 4 price-protection customers also renew service contracts in December",
+   "detail": "Brindlemoor Regional Water Utility: order US-SEP-2603 EUR 619,000, service renewal 2026-12-04 EUR 108,000/yr; Rushholt Produce Packers: order US-SEP-2605 EUR 530,000, service renewal 2026-12-20 EUR 183,000/yr. A surcharge decision on the order is also a renewal decision on the most profitable US line (service gross margin 45% vs separators). Q4 renewals already show 1 lapse and 1 open discount request.",
+   "sources": [
+    "us_separator_orders_open.csv",
+    "us_service_contract_renewals.csv",
+    "revenue_margin_monthly.csv"
+   ]
+  },
+  {
+   "id": "brno-tripwire-silent",
+   "severity": "high",
+   "title": "Brno tripwire has already fired, but the instrument still reads 410 (holding)",
+   "detail": "Weekly actuals after the fitters left: [372, 368, 376] h/week (brno_assembly_hours_weekly.csv), below the 400 h tripwire. Last instrument reading 410 on 2026-10-19. The 11 open orders plan 8,120 assembly hours.",
+   "sources": [
+    "brno_assembly_hours_weekly.csv",
+    "instrument_readings.csv",
+    "instruments.csv",
+    "us_separator_orders_open.csv"
+   ]
+  },
+  {
+   "id": "incentives-point-west",
+   "severity": "high",
+   "title": "Every 2027 incentive pays for the Americas, while the proposal bets on Southeast Asia",
+   "detail": "Sales director: Annual bonus weighted 60% on US bookings growth through Harbor Ridge and 40% on group bookings growth; One-time bonus of three months' salary when Vireon opens its own US sales office in 2027. Regional teams: 1.5x commission applies only to bookings in North America. SEA: Flat quotas with standard commission and no new-market accelerator; new SEA hires: No commission in the first six months. Executives: Share awards vest only when the Americas reach 25% of group revenue by end of 2028; Southeast Asia revenue does not count. Plan review: Reviewed each December; changed only at the start of a fiscal year - so it must be fixed in this December review or it holds for all of 2027.",
+   "sources": [
+    "incentive_plan_2027.csv",
+    "decisions.csv"
+   ]
+  },
+  {
+   "id": "rebate-from-growth-budget",
+   "severity": "medium",
+   "title": "Harbor Ridge's growth rebate is paid from the same international growth budget",
+   "detail": "3% rebate on US volume growth, paid from the international growth budget. A US recovery would pull money from the EUR 6M spearhead pot, and the distributor gains nothing from Vireon's Southeast Asia push.",
+   "sources": [
+    "incentive_plan_2027.csv",
+    "harbor_ridge_monthly.csv",
+    "spearhead_budget.csv"
+   ]
+  },
+  {
+   "id": "revisit-trigger-vs-lockin",
+   "severity": "medium",
+   "title": "The proposal's own revisit trigger has a 27% market-implied chance of firing within 12 months",
+   "detail": "If US tariffs end, the duty-rate trigger (<5%) fires after the EUR 6M, hires and distributor contracts are committed, and incentives cannot change until the next fiscal year. The proposal names the trigger but no pre-agreed response.",
+   "sources": [
+    "us_tariffs_end_probability_daily.csv",
+    "instruments.csv",
+    "decisions.csv",
+    "incentive_plan_2027.csv"
+   ]
+  }
+ ],
+ "assumptions": {
+  "remaining_share": "{'in final assembly': 0.2, 'in assembly': 0.5, 'scheduled': 1.0}",
+  "us_assembly_dutiable_share": "0.55",
+  "us_assembly_ready": "2027-02-15",
+  "us_assembly_setup_eur": "600000",
+  "overtime_hours": "30",
+  "reassign_hours": "60",
+  "temp_hours": "40",
+  "sea_hires_planned": "12"
+ },
+ "start": {
+  "open_orders_margin_eur": 1104778,
+  "open_orders_margin_pct": 21.8,
+  "orders_cancelled": 0,
+  "orders_cancelled_eur": 0,
+  "late_orders": [],
+  "brno_us_hours_week": 376.0,
+  "service_lost_eur": 0,
+  "service_at_risk_eur": 55000,
+  "lost_on_price_pct": 30.0,
+  "us_win_factor": 1.0,
+  "duty_pct": 15.0,
+  "tariff_end_prob": 27.0,
+  "sea_hires": "0/12",
+  "sea_hires_made": 0,
+  "gm_effect_12m_eur": 244838,
+  "gm_breakdown": [
+   [
+    "Margin on open orders vs hold",
+    244838
+   ],
+   [
+    "Service gross margin lost",
+    0
+   ]
+  ]
+ },
+ "rounds": [
+  {
+   "n": 1,
+   "label": "Dec 2026",
+   "actors": {
+    "harbor_ridge": {
+     "action": "demand_margin_support",
+     "says": "A 10% surcharge on US separators will cost us deals we can't afford to lose, so I need a higher commission or a price-support fund before I push any open order through it. Without that, I will not carry the surcharge on the four protected accounts or the new US pipeline.",
+     "why": "My 23% commission is at risk on deals that are already losing on price, and the rebate that should compensate me has paid almost nothing since the tariffs.",
+     "cites": [
+      "us_lost_deals_price_share_monthly.csv",
+      "events_log.csv",
+      "us_pipeline_deals.csv",
+      "harbor_ridge_monthly.csv",
+      "incentive_plan_2027.csv"
+     ],
+     "signal": "Harbor Ridge sends Vireon a written request for a revised commission rate or price-support fund tied to the surcharge, and holds quoting on the surcharged open orders (US-SEP-2602, 2606-2611) until it is answered."
+    },
+    "us_rivals": {
+     "action": "lead_time_offer",
+     "says": "We can deliver US separators in 8 weeks with no EU tariff and no surcharge, so we are offering that to customers whose Vireon orders now carry a 10% surcharge or slipping dates. We will quote firm, faster ship dates on those open deals now.",
+     "why": "Vireon's 10% surcharge and its EU tariff exposure give us a clear, low-risk win on delivery speed without starting a price war while our margin is 21.8%.",
+     "cites": [
+      "us_pipeline_deals.csv",
+      "events_log.csv"
+     ],
+     "signal": "Vireon sees our sales team submitting firm 8-week quotes to surcharged accounts such as Hollinwick Produce Packers, Hazelwick Municipal Water District and Kestrelmere Beverage Company."
+    },
+    "sales_org": {
+     "action": "push_us_volume_discounts",
+     "says": "I'm going to offer US buyers volume discounts and surcharge waivers to close bookings through Harbor Ridge before year-end, while the 2027 plan still pays on US growth. Southeast Asia will get the standard flat-quota effort, not a push, until the plan changes.",
+     "why": "My bonus is 60% weighted on US bookings growth and the 1.5x accelerator only pays in North America, so discounting US volume is what pays me in 2027 whatever the SEA spearhead says.",
+     "cites": [
+      "Sales leadership bonus",
+      "New-market accelerator",
+      "Southeast Asia quotas",
+      "Executive long-term incentive"
+     ],
+     "signal": "A rise in approved US discount and surcharge-waiver requests on Harbor Ridge and direct US orders in December 2026 and January 2027, while Southeast Asia hiring and pipeline activity stay flat."
+    },
+    "us_regulators": {
+     "action": "buy_america_enforcement",
+     "says": "When a federally funded utility order for a separator comes across my desk, I will require the manufacturer's Buy America documentation, and since the units are built in Brno, the project needs a waiver before the order can proceed. I will apply the same requirement to every federally funded order, regardless of any surcharge or price protection.",
+     "why": "Buy America applies to manufactured equipment on federally funded projects based on where it is built, so the EU origin triggers the rule whatever the price.",
+     "cites": [
+      "us_separator_orders_open.csv",
+      "customers.csv",
+      "sites.csv"
+     ],
+     "signal": "A water-utility customer asks Vireon for Buy America certification or a domestic-content waiver request on an open separator order."
+    },
+    "sea_market": {
+     "action": "rival_price_cut",
+     "says": "We will trim our list prices in Vietnam and Indonesia by a modest margin and promote our Ho Chi Minh City service centre to distributors and key accounts. We will match on price where we must, but we will not start a price war.",
+     "why": "Vireon's EUR 6M SEA push targets a market where our share is protected by local service and where tariffs are low, so we need to defend our accounts before Vireon's new sales capacity arrives.",
+     "cites": [
+      "dosing_pump_market_annual.csv",
+      "tariff_schedule.csv"
+     ],
+     "signal": "A revised SEA price list or a distributor mailing promoting the HCMC service centre appears in Vietnam and Indonesia channels."
+    },
+    "brno_ops": {
+     "action": "temp_hire",
+     "says": "I'm requesting temporary fitter contracts now, because we need capacity that lasts past December and I won't push the remaining fitters into overtime to cover the gap. We will protect our delivery dates as far as the new hires allow, and I'll report weekly against the 400-hour tripwire.",
+     "why": "Overtime would burn out the fitters we have left after two November departures, and accepting slips breaks delivery promises, while temps take about 6 weeks but give sustainable capacity against 8,120 planned hours.",
+     "cites": [
+      "brno_assembly_hours_weekly.csv",
+      "us_separator_orders_open.csv",
+      "instruments.csv"
+     ],
+     "signal": "Brno posts or sends staffing-agency requisitions for temporary separator fitters, and US order confirmations keep their original ship dates."
+    },
+    "other_customers": {
+     "action": "ask_protection",
+     "orders": [
+      {
+       "order": "US-SEP-2602",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2606",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2607",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2608",
+       "action": "ask_protection"
+      },
+      {
+       "order": "US-SEP-2609",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2610",
+       "action": "ask_protection"
+      },
+      {
+       "order": "US-SEP-2611",
+       "action": "ask_protection"
+      }
+     ],
+     "says": "I accept the 10% surcharge on the orders that are already in assembly or close to shipping, but I'm asking for the same price protection your other US customers have received on our three largest separator orders. If that isn't possible, we'll need to talk about delaying the later shipments.",
+     "why": "The three largest orders carry the most exposure to a 10% surcharge while a 27% tariff-end chance means the price could fall, so I want protection on those first and I can live with the surcharge on the smaller ones.",
+     "cites": [
+      "US-SEP-2608",
+      "US-SEP-2610",
+      "US-SEP-2611"
+     ],
+     "signal": "A written request from our procurement team to Vireon's account manager asking for price protection on US-SEP-2608, US-SEP-2610 and US-SEP-2611."
+    },
+    "protect_customers": {
+     "action": "tie_service",
+     "orders": [
+      {
+       "order": "US-SEP-2601",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2603",
+       "action": "tie_service"
+      },
+      {
+       "order": "US-SEP-2604",
+       "action": "ask_protection"
+      },
+      {
+       "order": "US-SEP-2605",
+       "action": "tie_service"
+      }
+     ],
+     "says": "Our protection is already in our favour, so we'll accept the protected price on the poultry order that is in final assembly, but our renewal with you is due before the water order ships, and we need the price protection confirmed in writing before we sign it. We won't renew service on the same terms unless the price relief and protection on the open separator orders are documented together.",
+     "why": "Price protection was granted on the four open orders, so the poultry plant can accept without risk, while the utility and produce packer have renewals due in December that give us leverage to lock the protection in writing.",
+     "cites": [
+      "US-SEP-2601",
+      "US-SEP-2603",
+      "US-SEP-2604",
+      "US-SEP-2605",
+      "SC-US-006",
+      "SC-US-017"
+     ],
+     "signal": "Vireon sees a written request from Brindlemoor and Rushholt to link the SC-US-006 and SC-US-017 renewals to the protected price on their open separator orders, and Juniper Reach Poultry confirming acceptance of the protected price on US-SEP-2601."
+    }
+   },
+   "surprises": [],
+   "notes": [],
+   "company": {
+    "options": [
+     {
+      "label": "Hold the line (mild)",
+      "actions": [
+       {
+        "action": "reject_demands",
+        "orders": [
+         "US-SEP-2603",
+         "US-SEP-2604",
+         "US-SEP-2605",
+         "US-SEP-2608",
+         "US-SEP-2610",
+         "US-SEP-2611"
+        ],
+        "customers": [
+         "C0016",
+         "C0006",
+         "C0017"
+        ]
+       },
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ]
+       },
+       {
+        "action": "temp_hire",
+        "orders": [],
+        "customers": []
+       }
+      ],
+      "rationale": "It keeps the 10% surcharge and the EUR 60k fitter cost controlled while the Buy America waiver (about EUR 15k) is filed for the federally funded US-SEP-2608, and it avoids paying for price concessions on the open orders.",
+      "risk": "The EUR 346k of service at risk across Fenmoor, Brindlemoor and Rushholt probably lapses, and the rejected protection demands could push customers toward Tallgrass, Bramwell and Keelson's 8-week US delivery."
+     },
+     {
+      "label": "Protect service, waiver and staff (recommended)",
+      "actions": [
+       {
+        "action": "concede_protection",
+        "orders": [
+         "US-SEP-2603",
+         "US-SEP-2604",
+         "US-SEP-2605"
+        ],
+        "customers": [],
+        "pct": 0
+       },
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ]
+       },
+       {
+        "action": "temp_hire",
+        "orders": [],
+        "customers": []
+       }
+      ],
+      "rationale": "Granting protection without surcharge on the three service-linked orders (2603, 2604, 2605) secures the EUR 346k service renewals, while the waiver clears the federal order and temporary fitters bring Brno's 416 US hours/week back under the 400-hour tripwire without overtime.",
+      "risk": "The other US customers on 2610 and 2611 keep the surcharge and may move to rivals or push for delays, and the sales-director volume discounts (about EUR 150k per round) are not funded in this option."
+     },
+     {
+      "label": "Buy the US pipeline back (bold)",
+      "actions": [
+       {
+        "action": "accept_hr_commission",
+        "orders": [],
+        "customers": [],
+        "pct": 25
+       },
+       {
+        "action": "concede_protection",
+        "orders": [
+         "US-SEP-2603",
+         "US-SEP-2604",
+         "US-SEP-2605",
+         "US-SEP-2608",
+         "US-SEP-2610",
+         "US-SEP-2611"
+        ],
+        "customers": [],
+        "pct": 0
+       },
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ]
+       }
+      ],
+      "rationale": "Removing the surcharge on all six open US orders and raising Harbor Ridge to 25% keeps the channel selling and matches the price-protection demands from both customer groups, against a US win factor of 0.99 and the risk of losing deals.",
+      "risk": "The 25% commission and the concessions cut margin on every open order from the EUR 1.10M base (21.8%), and with no temporary fitters Brno stays above the 400-hour tripwire, risking late shipments."
+     }
+    ],
+    "chosen": 1
+   },
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 456.0,
+    "service_lost_eur": 0,
+    "service_at_risk_eur": 346000,
+    "lost_on_price_pct": 27.0,
+    "us_win_factor": 1.02,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 37,
+    "sea_hires": "3/12",
+    "sea_hires_made": 3,
+    "gm_effect_12m_eur": -40162,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      0
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -120000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -150000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -15000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 456.0,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 94,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 37,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 27.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ],
+   "flags": [
+    "Dec 2026: Buy America enforced on a funded utility project; EU-built equipment needs a waiver",
+    "Dec 2026: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Dec 2026: regional rival cuts prices in SEA"
+   ]
+  },
+  {
+   "n": 2,
+   "label": "Jan-Feb 2027",
+   "actors": {
+    "brno_ops": {
+     "action": "temp_hire",
+     "says": "I am requesting temporary fitter contracts now, and I will not push the remaining fitters into overtime to cover the gap. I will report weekly against the 400-hour tripwire and protect delivery dates as far as the new hires allow.",
+     "why": "Temporary fitters add capacity that lasts past December without burning out the people we still have, though they take six weeks to become productive, so some delivery risk remains.",
+     "cites": [
+      "instruments.csv",
+      "brno_assembly_hours_weekly.csv",
+      "instrument_readings.csv",
+      "us_separator_orders_open.csv"
+     ],
+     "signal": "A temporary fitter contract request submitted to HR and a first weekly hours report against the 400-hour tripwire, with no overtime authorisation issued."
+    },
+    "us_rivals": {
+     "action": "lead_time_offer",
+     "says": "We are quoting firm 8-week US delivery with no EU tariff and no surcharge to the open-order customers now carrying Vireon's 10% surcharge or slipping dates, starting with the scheduled Q1 2027 orders. We will hold our own list prices steady while we do it.",
+     "why": "Vireon's surcharge and slipping dates are the clearest opening to win deals on speed and tariff-free pricing without starting a price war.",
+     "cites": [
+      "us_pipeline_deals.csv",
+      "events_log.csv",
+      "us_service_contract_renewals.csv"
+     ],
+     "signal": "Firm 8-week ship-date quotes appearing for the surcharged scheduled orders (US-SEP-2606 to 2611) in Vireon's pipeline."
+    },
+    "sales_org": {
+     "action": "push_us_volume_discounts",
+     "says": "I'm offering US buyers volume discounts and surcharge waivers through Harbor Ridge to close bookings before year-end, since the 2027 plan pays on US growth and won't change until next fiscal year. Southeast Asia stays at standard flat-quota effort, not a push.",
+     "why": "My bonus is 60% weighted on US bookings growth through Harbor Ridge and the incentive plan holds for all of 2027, so volume discounts are what pay me.",
+     "cites": [
+      "Sales leadership bonus",
+      "US entry bonus",
+      "Distributor rebate (Harbor Ridge)",
+      "Southeast Asia quotas",
+      "New-market accelerator",
+      "Review (Leadership team)",
+      "The incentive plan was NOT changed in the December review; it holds for all of 2027."
+     ],
+     "signal": "Discount and surcharge-waiver approvals appearing on US quotes routed through Harbor Ridge, with US bookings rising while Southeast Asia quota activity stays flat."
+    },
+    "harbor_ridge": {
+     "action": "shift_to_local_brands",
+     "says": "Vireon has refused the margin support, so I will not carry the 10% surcharge on new US separator pipeline. I will quote our local brands on new price-sensitive US deals while honouring the protected orders already in assembly.",
+     "why": "Vireon's surcharge plus its refusal of margin support leaves my 23% commission on surcharged US separators worth less than losing the deals on price, while local brands can deliver without the surcharge.",
+     "cites": [
+      "us_lost_deals_price_share_monthly.csv",
+      "events_log.csv",
+      "us_pipeline_deals.csv",
+      "incentive_plan_2027.csv",
+      "harbor_ridge_monthly.csv"
+     ],
+     "signal": "New US separator quotes from Harbor Ridge start showing Tallgrass, Bramwell or Keelson units, and no new Vireon surcharged quotes are registered in the US pipeline."
+    },
+    "sea_market": {
+     "action": "distributor_exclusivity_demand",
+     "says": "We are happy to grow with Vireon in Jakarta and Ho Chi Minh City, but before we commit volume we need written territorial exclusivity and a higher distributor margin, since our prices are already at par with local competitors. Until the EUR 6M push shows us a concrete sales team and support plan, we will hold new purchase commitments.",
+     "why": "With prices at par, tariffs of only 0-5%, and Vireon's hiring still incomplete, distributors would be taking on volume risk without margin or territory protection.",
+     "cites": [
+      "dosing_pump_market_annual.csv",
+      "tariff_schedule.csv",
+      "incentive_plan_2027.csv"
+     ],
+     "signal": "Jakarta and HCMC distributors send written requests for exclusivity and a revised margin schedule before placing any new 2027 purchase orders."
+    },
+    "us_regulators": {
+     "action": "buy_america_enforcement",
+     "says": "I am holding the federally funded utility separator order until the Buy America waiver filed as US-SEP-2608 is reviewed, and I need the manufacturer's Buy America documentation for the Brno-built units before any release. The same requirement applies regardless of the surcharge or price protection offered to other customers.",
+     "why": "Brno-built separators on a federally funded utility project need a documented waiver before they can proceed, and Vireon's filing is pending review.",
+     "cites": [
+      "us_separator_orders_open.csv",
+      "customers.csv",
+      "sites.csv"
+     ],
+     "signal": "A written request from the utility's federal funding office for Buy America documentation and a hold on the federally funded order pending a decision on US-SEP-2608."
+    },
+    "protect_customers": {
+     "action": "ask_protection",
+     "orders": [
+      {
+       "order": "US-SEP-2601",
+       "action": "ask_protection"
+      },
+      {
+       "order": "US-SEP-2603",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2604",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2605",
+       "action": "accept"
+      }
+     ],
+     "says": "Juniper Reach Poultry: we accept the protected price on the order in final assembly, but we need the protection confirmed in writing before we sign the renewal. Brindlemoor, Juniper Reach Wastewater and Rushholt: we accept the protection you granted on our orders, and we expect the renewals to follow on the same terms.",
+     "why": "Vireon has granted protection on 2603, 2604 and 2605 but not yet on 2601, so I need that one documented while the water and produce orders are already secured.",
+     "cites": [
+      "US-SEP-2601",
+      "US-SEP-2603",
+      "US-SEP-2604",
+      "US-SEP-2605",
+      "SC-US-045",
+      "SC-US-006"
+     ]
+    },
+    "other_customers": {
+     "action": "delay",
+     "orders": [
+      {
+       "order": "US-SEP-2602",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2606",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2607",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2608",
+       "action": "delay"
+      },
+      {
+       "order": "US-SEP-2609",
+       "action": "delay"
+      },
+      {
+       "order": "US-SEP-2610",
+       "action": "delay"
+      },
+      {
+       "order": "US-SEP-2611",
+       "action": "delay"
+      }
+     ],
+     "says": "We accept the 10% surcharge on the orders that are already in assembly or shipping soon, but we need the later separator shipments held until price protection is documented in writing. Until then, we will not confirm the March ship dates, and we are asking for a revised schedule.",
+     "why": "I will pay the surcharge on near-term deliveries, but I will not take on the later orders at a 10% surcharge without price protection while rivals offer 8-week US delivery with no surcharge.",
+     "cites": [
+      "Harbor Ridge (US distributor)",
+      "The 4 customers who asked for price protection",
+      "The other 7 open-order customers",
+      "US local rivals (Tallgrass, Bramwell, Keelson)",
+      "Vireon responds"
+     ],
+     "signal": "A written request from our procurement team to Vireon's account managers asking for a revised ship date and written price-protection terms on the March separator orders, with no confirmation of those dates."
+    }
+   },
+   "surprises": [],
+   "notes": [
+    "Fenmoor Water Authority lets its service contract lapse (EUR 55,000/yr)",
+    "Brindlemoor Regional Water Utility lets its service contract lapse (EUR 108,000/yr)",
+    "Rushholt Produce Packers lets its service contract lapse (EUR 183,000/yr)"
+   ],
+   "company": {
+    "options": [
+     {
+      "label": "Mild: Document and Stabilise",
+      "actions": [
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ],
+        "customers": [],
+        "pct": 0,
+        "to": "us"
+       },
+       {
+        "action": "temp_hire",
+        "orders": [],
+        "customers": [],
+        "pct": 0,
+        "to": "us"
+       },
+       {
+        "action": "shift_budget",
+        "orders": [],
+        "customers": [],
+        "pct": 0,
+        "to": "split"
+       }
+      ],
+      "rationale": "Filing the Buy America waiver unlocks the held federal utility order, temporary Brno fitters keep US hours under the 400-hour tripwire without overtime, and a split budget funds Southeast Asia only in part until its team and support plan are concrete.",
+      "risk": "Price protection demands stay unanswered, so the four protection customers and the seven surcharged accounts may cancel or slip further while the waiver is pending (48% tariff-end probability gives no certainty)."
+     },
+     {
+      "label": "Middle: Protect the Book and Win Back Service",
+      "actions": [
+       {
+        "action": "concede_protection",
+        "orders": [
+         "US-SEP-2601"
+        ],
+        "customers": [
+         "juniper_reach_poultry",
+         "juniper_reach_wastewater",
+         "brindlemoor",
+         "rushholt"
+        ],
+        "pct": 0,
+        "to": "us"
+       },
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ],
+        "customers": [],
+        "pct": 0,
+        "to": "us"
+       },
+       {
+        "action": "service_discount",
+        "orders": [],
+        "customers": [
+         "fenmoor_water_authority",
+         "brindlemoor",
+         "rushholt_produce_packers"
+        ],
+        "pct": 10,
+        "to": "us"
+       }
+      ],
+      "rationale": "Granting protection to the four customers who asked secures the order in assembly and the renewals already signalled, the waiver clears the federal hold, and a renewal discount on the lapsed EUR 346,000/yr service contracts tries to recover that revenue.",
+      "risk": "Protection forgoes the 10% surcharge on those orders and the 10% renewal discount assumes a win-back rate not in the data, while the other seven accounts' hold on March dates remains open."
+     },
+     {
+      "label": "Bold: Match the Channel and Shift to US",
+      "actions": [
+       {
+        "action": "concede_protection",
+        "orders": [
+         "US-SEP-2601"
+        ],
+        "customers": [
+         "juniper_reach_poultry",
+         "juniper_reach_wastewater",
+         "brindlemoor",
+         "rushholt"
+        ],
+        "pct": 0,
+        "to": "us"
+       },
+       {
+        "action": "accept_hr_commission",
+        "orders": [],
+        "customers": [],
+        "pct": 25,
+        "to": "us"
+       },
+       {
+        "action": "shift_budget",
+        "orders": [],
+        "customers": [],
+        "pct": 0,
+        "to": "us"
+       }
+      ],
+      "rationale": "Raising Harbor Ridge commission to 25% and moving the spearhead budget to US growth directly counters the local rivals' firm 8-week delivery and no-surcharge offers while the 2027 plan rewards US growth.",
+      "risk": "Every open order's margin is cut by the higher commission, the US push adds to the EUR 300,000 discount cost already seen, and the federal order still cannot ship without the Buy America documentation."
+     }
+    ],
+    "chosen": 1
+   },
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 496.0,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 30.0,
+    "us_win_factor": 0.97,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 48,
+    "sea_hires": "6/12",
+    "sea_hires_made": 6,
+    "gm_effect_12m_eur": -421779,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -180000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -300000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -30000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 496.0,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 87,
+     "unit": "%",
+     "status": "weakened",
+     "fires": true,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 48,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 30.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ],
+   "flags": [
+    "Dec 2026: Buy America enforced on a funded utility project; EU-built equipment needs a waiver",
+    "Dec 2026: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Dec 2026: regional rival cuts prices in SEA",
+    "Jan-Feb 2027: Harbor Ridge steering new deals to local brands",
+    "Jan-Feb 2027: sales discounting to book US volume (incentive-driven), new-deal margins erode"
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Mar-Apr 2027",
+   "actors": {
+    "harbor_ridge": {
+     "action": "shift_to_local_brands",
+     "says": "Vireon has refused the margin support, so I am not carrying the 10% surcharge on new US separator pipeline. I will quote our local brands on new price-sensitive US deals while I honour the protected orders already in assembly.",
+     "why": "With Vireon's US price gap and no commission relief, steering new price-sensitive deals to local brands protects my margin and keeps customers from walking to Tallgrass, Bramwell and Keelson.",
+     "cites": [
+      "us_lost_deals_price_share_monthly.csv",
+      "events_log.csv",
+      "us_pipeline_deals.csv",
+      "harbor_ridge_monthly.csv",
+      "incentive_plan_2027.csv"
+     ],
+     "signal": "Harbor Ridge quotes for new price-sensitive US deals come back under local-brand SKUs and no longer include the Vireon 10% surcharge."
+    },
+    "brno_ops": {
+     "action": "temp_hire",
+     "says": "I am requesting temporary fitter contracts now and will not push the remaining fitters into overtime. I will report weekly against the 400-hour tripwire and protect delivery dates as far as the new hires allow.",
+     "why": "Temporary hires are the only option that restores assembly capacity without burning out the fitters I am responsible for, and the 6-week lead time is acceptable against the 8,120 planned hours.",
+     "cites": [
+      "instruments.csv",
+      "brno_assembly_hours_weekly.csv",
+      "instrument_readings.csv",
+      "us_separator_orders_open.csv"
+     ],
+     "signal": "Brno files temporary fitter contract requisitions and sends the first weekly hours report against the 400-hour tripwire to Aino Niemi."
+    },
+    "sales_org": {
+     "action": "push_us_volume_discounts",
+     "says": "I'm offering US buyers volume discounts and surcharge waivers through Harbor Ridge to close bookings before year-end, because the 2027 plan pays on US growth and won't change until next fiscal year. Southeast Asia stays at standard flat-quota effort until the EUR 6M push comes with a real team and support plan.",
+     "why": "My 2027 pay is 60% tied to US bookings through Harbor Ridge and carries a 1.5x accelerator only in North America, so discounting US volume is what pays me this year, whatever the spearhead decision says.",
+     "cites": [
+      "Sales leadership bonus (Sales director)",
+      "New-market accelerator (Regional sales teams)",
+      "Southeast Asia quotas (Singapore, Jakarta and Ho Chi Minh City teams)",
+      "Review (Leadership team)",
+      "Distributor rebate (Harbor Ridge)"
+     ],
+     "signal": "Harbor Ridge sends US buyers quotes with volume discounts and surcharge waivers, and the discounted US bookings are logged before year-end."
+    },
+    "us_rivals": {
+     "action": "lead_time_offer",
+     "says": "We are offering firm 8-week US delivery with no EU tariff and no surcharge to the delayed open-order customers, starting with Hazelwick, Mistlewick, Kestrelmere and Hollinwick Poultry, and we will hold our list prices steady. Our quotes will name a committed ship date in writing.",
+     "why": "Vireon's slipped Q1-Q2 2027 separator dates and 10% surcharge are the clearest openings, and a firm, shorter lead time with no tariff is our strongest offer without cutting our own margin.",
+     "cites": [
+      "us_pipeline_deals.csv",
+      "events_log.csv",
+      "us_service_contract_renewals.csv"
+     ],
+     "signal": "Quote requests and firm 8-week delivery proposals reaching the delayed-state US-SEP-2608, 2609, 2610 and 2611 buyers, with no surcharge included."
+    },
+    "us_regulators": {
+     "action": "buy_america_enforcement",
+     "says": "The federally funded utility separator order stays on hold while we review waiver US-SEP-2608 and the compliance proof Vireon sent, and we will not release any Brno-built unit on that project until the Buy America documentation is verified. Surcharges and price protection for other customers do not change this requirement.",
+     "why": "Federal water funding requires Buy America compliance for manufactured equipment, and the EU-built units can't be released until the waiver and documentation are verified.",
+     "cites": [
+      "us_separator_orders_open.csv",
+      "customers.csv",
+      "sites.csv"
+     ],
+     "signal": "The utility's separator order remains on hold with US-SEP-2608 marked 'under review,' and Vireon gets a written request for further Brno Buy America documentation before any release."
+    },
+    "sea_market": {
+     "action": "distributor_exclusivity_demand",
+     "says": "We are glad to grow with Vireon in Jakarta and Ho Chi Minh City, but we will not commit purchase volume until we have written territorial exclusivity and a higher distributor margin. Our prices are already at par with local competitors, so a EUR 6M push without those terms gives us no reason to hold more stock.",
+     "why": "Vireon has refused exclusivity and margin, so our distributors have no economic reason to commit volume while the price gap to local rivals is already closed.",
+     "cites": [
+      "tariff_schedule.csv",
+      "dosing_pump_market_annual.csv",
+      "incentive_plan_2027.csv"
+     ],
+     "signal": "Jakarta and Ho Chi Minh City distributors place no new purchase orders, and the Singapore team does not confirm any SEA volume commitment before the exclusivity terms are documented in writing."
+    },
+    "protect_customers": {
+     "action": "accept",
+     "orders": [
+      {
+       "order": "US-SEP-2601",
+       "action": "ask_protection"
+      },
+      {
+       "order": "US-SEP-2603",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2604",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2605",
+       "action": "accept"
+      }
+     ],
+     "says": "Vireon has granted price protection on all four orders, so we accept the protected terms on 2603, 2604 and 2605. We need the protection on US-SEP-2601 confirmed in writing before we sign the SC-US-045 renewal.",
+     "why": "Protection has been granted on all four orders, so accepting secures budget certainty and delivery dates, while the one open item is the written confirmation that Juniper Reach needs before renewing.",
+     "cites": [
+      "US-SEP-2601",
+      "US-SEP-2603",
+      "US-SEP-2604",
+      "US-SEP-2605",
+      "SC-US-045",
+      "Juniper Reach Poultry: we accept the protected price on the order in final assembly, but we need the protection confirmed in writing before we sign the renewal.",
+      "Brindlemoor, Ju"
+     ]
+    },
+    "other_customers": {
+     "action": "delay",
+     "orders": [
+      {
+       "order": "US-SEP-2602",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2606",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2607",
+       "action": "accept"
+      },
+      {
+       "order": "US-SEP-2608",
+       "action": "delay"
+      },
+      {
+       "order": "US-SEP-2609",
+       "action": "delay"
+      },
+      {
+       "order": "US-SEP-2610",
+       "action": "delay"
+      },
+      {
+       "order": "US-SEP-2611",
+       "action": "delay"
+      }
+     ],
+     "says": "We accept the 10% surcharge on the orders already in assembly or shipping soon, but we will not confirm the later separator shipments until price protection is documented in writing. Please send a revised schedule for the May ship dates and we will decide once we see the paperwork.",
+     "why": "I will accept the surcharge where product is already moving, but I will hold the later orders until Vireon documents protection, since Vireon has refused it on three of them and rivals are offering firm 8-week delivery without the surcharge.",
+     "cites": [
+      "US separator open-orders list",
+      "Customer statements from last round (other 7 open-order customers)",
+      "Harbor Ridge statement",
+      "US local rivals statement ("
+     ]
+    }
+   },
+   "surprises": [
+    "US and EU announce a tariff deal: duty on EU process equipment back to 5% (prediction market had it at 51%). The spearhead proposal's revisit trigger is near."
+   ],
+   "notes": [],
+   "company": {
+    "options": [
+     {
+      "label": "Hold the line, protect 2601 only",
+      "actions": [
+       {
+        "action": "concede_protection",
+        "orders": [
+         "US-SEP-2601"
+        ],
+        "customers": []
+       },
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ],
+        "customers": []
+       },
+       {
+        "action": "hold",
+        "orders": [],
+        "customers": []
+       }
+      ],
+      "rationale": "Gives the one protection the SC-US-045 renewal needs, files the Buy America waiver for the federal order (about EUR 15k advisers), and keeps the EUR 6M budget and Brno staffing unchanged, so no new spend beyond the waiver and protection.",
+      "risk": "Brno already runs at 500 US hours a week against the 400-hour tripwire with no added fitters, so delivery dates on the other open orders may slip and the 7 open-order customers may keep withholding later shipments."
+     },
+     {
+      "label": "Split budget, gated spend, temp fitters (recommended)",
+      "actions": [
+       {
+        "action": "shift_budget",
+        "orders": [],
+        "customers": [],
+        "to": "split"
+       },
+       {
+        "action": "apply_waiver",
+        "orders": [
+         "US-SEP-2608"
+        ],
+        "customers": []
+       },
+       {
+        "action": "temp_hire",
+        "orders": [],
+        "customers": []
+       }
+      ],
+      "rationale": "With the duty back to 5% the 10% surcharge and the EUR 450k discount spend lose their case, so splitting the spearhead funds Southeast Asia only where the Singapore team's exclusivity and margin terms are met while US capacity and compliance get protected, and temp fitters bring Brno back toward the 400-hour tripwire.",
+      "risk": "Southeast Asia will not commit volume without written exclusivity and higher distributor margin, so a split budget may fund sea activity that does not convert and may still leave US rivals (Tallgrass, Bramwell, Keelson) winning the delayed customers."
+     },
+     {
+      "label": "All-in Southeast Asia, reject open demands",
+      "actions": [
+       {
+        "action": "shift_budget",
+        "orders": [],
+        "customers": [],
+        "to": "sea"
+       },
+       {
+        "action": "reject_demands",
+        "orders": [
+         "US-SEP-2601"
+        ],
+        "customers": []
+       },
+       {
+        "action": "temp_hire",
+        "orders": [],
+        "customers": []
+       }
+      ],
+      "rationale": "Puts the full EUR 6M behind the sales director's proposal and forgoes the US discount and surcharge spend entirely, letting Brno's temp hires absorb the existing US backlog without new commitments.",
+      "risk": "Rejecting the 2601 price protection puts the SC-US-045 renewal at risk, and Southeast Asia has not agreed to commit purchase volume without exclusivity and a higher distributor margin, so the EUR 6M may produce no orders before the tariff revisit trigger."
+     }
+    ],
+    "chosen": 1
+   },
+   "metrics": {
+    "open_orders_margin_eur": 1764268,
+    "open_orders_margin_pct": 34.7,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 500,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 33.0,
+    "us_win_factor": 0.91,
+    "duty_pct": 5.0,
+    "tariff_end_prob": 51,
+    "sea_hires": "9/6",
+    "sea_hires_made": 9,
+    "gm_effect_12m_eur": -297289,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      904328
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -300000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -450000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -45000
+     ],
+     [
+      "Budget switch: sunk hiring and fair commitments (assumption)",
+      -250000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 500,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 90,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 5.0,
+     "unit": "%",
+     "status": "not holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 51,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 33.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ],
+   "flags": [
+    "Dec 2026: Buy America enforced on a funded utility project; EU-built equipment needs a waiver",
+    "Dec 2026: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Dec 2026: regional rival cuts prices in SEA",
+    "Jan-Feb 2027: Harbor Ridge steering new deals to local brands",
+    "Jan-Feb 2027: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Mar-Apr 2027: Harbor Ridge steering new deals to local brands",
+    "Mar-Apr 2027: sales discounting to book US volume (incentive-driven), new-deal margins erode"
+   ]
+  }
+ ],
+ "started": "2026-11-28T14:22:53",
+ "final": {
+  "open_orders_margin_eur": 1764268,
+  "open_orders_margin_pct": 34.7,
+  "orders_cancelled": 0,
+  "orders_cancelled_eur": 0,
+  "late_orders": [],
+  "brno_us_hours_week": 500,
+  "service_lost_eur": 346000,
+  "service_at_risk_eur": 0,
+  "lost_on_price_pct": 33.0,
+  "us_win_factor": 0.91,
+  "duty_pct": 5.0,
+  "tariff_end_prob": 51,
+  "sea_hires": "9/6",
+  "sea_hires_made": 9,
+  "gm_effect_12m_eur": -297289,
+  "gm_breakdown": [
+   [
+    "Margin on open orders vs hold",
+    904328
+   ],
+   [
+    "Service gross margin lost",
+    -156617
+   ],
+   [
+    "Temporary fitters at Brno (assumption EUR 60k per batch)",
+    -300000
+   ],
+   [
+    "Sales discounts to book US volume (assumption EUR 150k per round)",
+    -450000
+   ],
+   [
+    "Waiver / exclusion filing and compliance proof (assumption)",
+    -45000
+   ],
+   [
+    "Budget switch: sunk hiring and fair commitments (assumption)",
+    -250000
+   ]
+  ]
+ },
+ "usage": {
+  "calls": 114,
+  "cost": 0.07020410000000003
+ },
+ "events": [
+  {
+   "type": "start",
+   "move": {
+    "tariff": "surcharge_protect",
+    "spearhead": "sea",
+    "surcharge_pct": 10
+   },
+   "move_text": "Add a 10% surcharge to US separator orders, but honour price protection for the 4 customers who asked. Put the whole EUR 6M 2027 spearhead budget into Southeast Asia (the sales director's proposal).",
+   "scan": [
+    {
+     "id": "protection-meets-renewal",
+     "severity": "high",
+     "title": "2 of the 4 price-protection customers also renew service contracts in December",
+     "detail": "Brindlemoor Regional Water Utility: order US-SEP-2603 EUR 619,000, service renewal 2026-12-04 EUR 108,000/yr; Rushholt Produce Packers: order US-SEP-2605 EUR 530,000, service renewal 2026-12-20 EUR 183,000/yr. A surcharge decision on the order is also a renewal decision on the most profitable US line (service gross margin 45% vs separators). Q4 renewals already show 1 lapse and 1 open discount request.",
+     "sources": [
+      "us_separator_orders_open.csv",
+      "us_service_contract_renewals.csv",
+      "revenue_margin_monthly.csv"
+     ]
+    },
+    {
+     "id": "brno-tripwire-silent",
+     "severity": "high",
+     "title": "Brno tripwire has already fired, but the instrument still reads 410 (holding)",
+     "detail": "Weekly actuals after the fitters left: [372, 368, 376] h/week (brno_assembly_hours_weekly.csv), below the 400 h tripwire. Last instrument reading 410 on 2026-10-19. The 11 open orders plan 8,120 assembly hours.",
+     "sources": [
+      "brno_assembly_hours_weekly.csv",
+      "instrument_readings.csv",
+      "instruments.csv",
+      "us_separator_orders_open.csv"
+     ]
+    },
+    {
+     "id": "incentives-point-west",
+     "severity": "high",
+     "title": "Every 2027 incentive pays for the Americas, while the proposal bets on Southeast Asia",
+     "detail": "Sales director: Annual bonus weighted 60% on US bookings growth through Harbor Ridge and 40% on group bookings growth; One-time bonus of three months' salary when Vireon opens its own US sales office in 2027. Regional teams: 1.5x commission applies only to bookings in North America. SEA: Flat quotas with standard commission and no new-market accelerator; new SEA hires: No commission in the first six months. Executives: Share awards vest only when the Americas reach 25% of group revenue by end of 2028; Southeast Asia revenue does not count. Plan review: Reviewed each December; changed only at the start of a fiscal year - so it must be fixed in this December review or it holds for all of 2027.",
+     "sources": [
+      "incentive_plan_2027.csv",
+      "decisions.csv"
+     ]
+    },
+    {
+     "id": "rebate-from-growth-budget",
+     "severity": "medium",
+     "title": "Harbor Ridge's growth rebate is paid from the same international growth budget",
+     "detail": "3% rebate on US volume growth, paid from the international growth budget. A US recovery would pull money from the EUR 6M spearhead pot, and the distributor gains nothing from Vireon's Southeast Asia push.",
+     "sources": [
+      "incentive_plan_2027.csv",
+      "harbor_ridge_monthly.csv",
+      "spearhead_budget.csv"
+     ]
+    },
+    {
+     "id": "revisit-trigger-vs-lockin",
+     "severity": "medium",
+     "title": "The proposal's own revisit trigger has a 27% market-implied chance of firing within 12 months",
+     "detail": "If US tariffs end, the duty-rate trigger (<5%) fires after the EUR 6M, hires and distributor contracts are committed, and incentives cannot change until the next fiscal year. The proposal names the trigger but no pre-agreed response.",
+     "sources": [
+      "us_tariffs_end_probability_daily.csv",
+      "instruments.csv",
+      "decisions.csv",
+      "incentive_plan_2027.csv"
+     ]
+    }
+   ],
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 376.0,
+    "service_lost_eur": 0,
+    "service_at_risk_eur": 55000,
+    "lost_on_price_pct": 30.0,
+    "us_win_factor": 1.0,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 27.0,
+    "sea_hires": "0/12",
+    "sea_hires_made": 0,
+    "gm_effect_12m_eur": 244838,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      0
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 376.0,
+     "unit": "h/week",
+     "status": "weakened",
+     "fires": true,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 90,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 27.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 30.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ]
+  },
+  {
+   "type": "round",
+   "n": 1,
+   "label": "Dec 2026"
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "harbor_ridge",
+   "name": "Harbor Ridge (US distributor)",
+   "side": "outside",
+   "action": "demand_margin_support",
+   "says": "A 10% surcharge on US separators will cost us deals we can't afford to lose, so I need a higher commission or a price-support fund before I push any open order through it. Without that, I will not carry the surcharge on the four protected accounts or the new US pipeline.",
+   "why": "My 23% commission is at risk on deals that are already losing on price, and the rebate that should compensate me has paid almost nothing since the tariffs.",
+   "cites": [
+    "us_lost_deals_price_share_monthly.csv",
+    "events_log.csv",
+    "us_pipeline_deals.csv",
+    "harbor_ridge_monthly.csv",
+    "incentive_plan_2027.csv"
+   ],
+   "signal": "Harbor Ridge sends Vireon a written request for a revised commission rate or price-support fund tied to the surcharge, and holds quoting on the surcharged open orders (US-SEP-2602, 2606-2611) until it is answered."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "us_rivals",
+   "name": "US local rivals (Tallgrass, Bramwell, Keelson)",
+   "side": "outside",
+   "action": "lead_time_offer",
+   "says": "We can deliver US separators in 8 weeks with no EU tariff and no surcharge, so we are offering that to customers whose Vireon orders now carry a 10% surcharge or slipping dates. We will quote firm, faster ship dates on those open deals now.",
+   "why": "Vireon's 10% surcharge and its EU tariff exposure give us a clear, low-risk win on delivery speed without starting a price war while our margin is 21.8%.",
+   "cites": [
+    "us_pipeline_deals.csv",
+    "events_log.csv"
+   ],
+   "signal": "Vireon sees our sales team submitting firm 8-week quotes to surcharged accounts such as Hollinwick Produce Packers, Hazelwick Municipal Water District and Kestrelmere Beverage Company."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "sales_org",
+   "name": "Vireon sales organisation (sales director and regional teams)",
+   "side": "inside",
+   "action": "push_us_volume_discounts",
+   "says": "I'm going to offer US buyers volume discounts and surcharge waivers to close bookings through Harbor Ridge before year-end, while the 2027 plan still pays on US growth. Southeast Asia will get the standard flat-quota effort, not a push, until the plan changes.",
+   "why": "My bonus is 60% weighted on US bookings growth and the 1.5x accelerator only pays in North America, so discounting US volume is what pays me in 2027 whatever the SEA spearhead says.",
+   "cites": [
+    "Sales leadership bonus",
+    "New-market accelerator",
+    "Southeast Asia quotas",
+    "Executive long-term incentive"
+   ],
+   "signal": "A rise in approved US discount and surcharge-waiver requests on Harbor Ridge and direct US orders in December 2026 and January 2027, while Southeast Asia hiring and pipeline activity stay flat."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "us_regulators",
+   "name": "US regulators and public funders (federal water funding, customs, municipal procurement)",
+   "side": "outside",
+   "action": "buy_america_enforcement",
+   "says": "When a federally funded utility order for a separator comes across my desk, I will require the manufacturer's Buy America documentation, and since the units are built in Brno, the project needs a waiver before the order can proceed. I will apply the same requirement to every federally funded order, regardless of any surcharge or price protection.",
+   "why": "Buy America applies to manufactured equipment on federally funded projects based on where it is built, so the EU origin triggers the rule whatever the price.",
+   "cites": [
+    "us_separator_orders_open.csv",
+    "customers.csv",
+    "sites.csv"
+   ],
+   "signal": "A water-utility customer asks Vireon for Buy America certification or a domestic-content waiver request on an open separator order."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "sea_market",
+   "name": "Southeast Asia (Singapore team, distributors, regional rival)",
+   "side": "outside",
+   "action": "rival_price_cut",
+   "says": "We will trim our list prices in Vietnam and Indonesia by a modest margin and promote our Ho Chi Minh City service centre to distributors and key accounts. We will match on price where we must, but we will not start a price war.",
+   "why": "Vireon's EUR 6M SEA push targets a market where our share is protected by local service and where tariffs are low, so we need to defend our accounts before Vireon's new sales capacity arrives.",
+   "cites": [
+    "dosing_pump_market_annual.csv",
+    "tariff_schedule.csv"
+   ],
+   "signal": "A revised SEA price list or a distributor mailing promoting the HCMC service centre appears in Vietnam and Indonesia channels."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "brno_ops",
+   "name": "Brno plant (COO Aino Niemi's operations)",
+   "side": "inside",
+   "action": "temp_hire",
+   "says": "I'm requesting temporary fitter contracts now, because we need capacity that lasts past December and I won't push the remaining fitters into overtime to cover the gap. We will protect our delivery dates as far as the new hires allow, and I'll report weekly against the 400-hour tripwire.",
+   "why": "Overtime would burn out the fitters we have left after two November departures, and accepting slips breaks delivery promises, while temps take about 6 weeks but give sustainable capacity against 8,120 planned hours.",
+   "cites": [
+    "brno_assembly_hours_weekly.csv",
+    "us_separator_orders_open.csv",
+    "instruments.csv"
+   ],
+   "signal": "Brno posts or sends staffing-agency requisitions for temporary separator fitters, and US order confirmations keep their original ship dates."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "other_customers",
+   "name": "The other 7 open-order customers",
+   "side": "outside",
+   "action": "ask_protection",
+   "orders": [
+    {
+     "order": "US-SEP-2602",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2606",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2607",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2608",
+     "action": "ask_protection"
+    },
+    {
+     "order": "US-SEP-2609",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2610",
+     "action": "ask_protection"
+    },
+    {
+     "order": "US-SEP-2611",
+     "action": "ask_protection"
+    }
+   ],
+   "says": "I accept the 10% surcharge on the orders that are already in assembly or close to shipping, but I'm asking for the same price protection your other US customers have received on our three largest separator orders. If that isn't possible, we'll need to talk about delaying the later shipments.",
+   "why": "The three largest orders carry the most exposure to a 10% surcharge while a 27% tariff-end chance means the price could fall, so I want protection on those first and I can live with the surcharge on the smaller ones.",
+   "cites": [
+    "US-SEP-2608",
+    "US-SEP-2610",
+    "US-SEP-2611"
+   ],
+   "signal": "A written request from our procurement team to Vireon's account manager asking for price protection on US-SEP-2608, US-SEP-2610 and US-SEP-2611."
+  },
+  {
+   "type": "actor",
+   "round": 1,
+   "id": "protect_customers",
+   "name": "The 4 customers who asked for price protection",
+   "side": "outside",
+   "action": "tie_service",
+   "orders": [
+    {
+     "order": "US-SEP-2601",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2603",
+     "action": "tie_service"
+    },
+    {
+     "order": "US-SEP-2604",
+     "action": "ask_protection"
+    },
+    {
+     "order": "US-SEP-2605",
+     "action": "tie_service"
+    }
+   ],
+   "says": "Our protection is already in our favour, so we'll accept the protected price on the poultry order that is in final assembly, but our renewal with you is due before the water order ships, and we need the price protection confirmed in writing before we sign it. We won't renew service on the same terms unless the price relief and protection on the open separator orders are documented together.",
+   "why": "Price protection was granted on the four open orders, so the poultry plant can accept without risk, while the utility and produce packer have renewals due in December that give us leverage to lock the protection in writing.",
+   "cites": [
+    "US-SEP-2601",
+    "US-SEP-2603",
+    "US-SEP-2604",
+    "US-SEP-2605",
+    "SC-US-006",
+    "SC-US-017"
+   ],
+   "signal": "Vireon sees a written request from Brindlemoor and Rushholt to link the SC-US-006 and SC-US-017 renewals to the protected price on their open separator orders, and Juniper Reach Poultry confirming acceptance of the protected price on US-SEP-2601."
+  },
+  {
+   "type": "world",
+   "round": 1,
+   "surprises": [],
+   "notes": [],
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 416.0,
+    "service_lost_eur": 0,
+    "service_at_risk_eur": 346000,
+    "lost_on_price_pct": 27.0,
+    "us_win_factor": 0.99,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 37,
+    "sea_hires": "3/12",
+    "sea_hires_made": 3,
+    "gm_effect_12m_eur": 34838,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      0
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -60000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -150000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 416.0,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 94,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 37,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 27.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ],
+   "flags": [
+    "Dec 2026: Buy America enforced on a funded utility project; EU-built equipment needs a waiver",
+    "Dec 2026: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Dec 2026: regional rival cuts prices in SEA"
+   ]
+  },
+  {
+   "type": "company",
+   "round": 1,
+   "options": [
+    {
+     "label": "Hold the line (mild)",
+     "actions": [
+      {
+       "action": "reject_demands",
+       "orders": [
+        "US-SEP-2603",
+        "US-SEP-2604",
+        "US-SEP-2605",
+        "US-SEP-2608",
+        "US-SEP-2610",
+        "US-SEP-2611"
+       ],
+       "customers": [
+        "C0016",
+        "C0006",
+        "C0017"
+       ]
+      },
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ]
+      },
+      {
+       "action": "temp_hire",
+       "orders": [],
+       "customers": []
+      }
+     ],
+     "rationale": "It keeps the 10% surcharge and the EUR 60k fitter cost controlled while the Buy America waiver (about EUR 15k) is filed for the federally funded US-SEP-2608, and it avoids paying for price concessions on the open orders.",
+     "risk": "The EUR 346k of service at risk across Fenmoor, Brindlemoor and Rushholt probably lapses, and the rejected protection demands could push customers toward Tallgrass, Bramwell and Keelson's 8-week US delivery."
+    },
+    {
+     "label": "Protect service, waiver and staff (recommended)",
+     "actions": [
+      {
+       "action": "concede_protection",
+       "orders": [
+        "US-SEP-2603",
+        "US-SEP-2604",
+        "US-SEP-2605"
+       ],
+       "customers": [],
+       "pct": 0
+      },
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ]
+      },
+      {
+       "action": "temp_hire",
+       "orders": [],
+       "customers": []
+      }
+     ],
+     "rationale": "Granting protection without surcharge on the three service-linked orders (2603, 2604, 2605) secures the EUR 346k service renewals, while the waiver clears the federal order and temporary fitters bring Brno's 416 US hours/week back under the 400-hour tripwire without overtime.",
+     "risk": "The other US customers on 2610 and 2611 keep the surcharge and may move to rivals or push for delays, and the sales-director volume discounts (about EUR 150k per round) are not funded in this option."
+    },
+    {
+     "label": "Buy the US pipeline back (bold)",
+     "actions": [
+      {
+       "action": "accept_hr_commission",
+       "orders": [],
+       "customers": [],
+       "pct": 25
+      },
+      {
+       "action": "concede_protection",
+       "orders": [
+        "US-SEP-2603",
+        "US-SEP-2604",
+        "US-SEP-2605",
+        "US-SEP-2608",
+        "US-SEP-2610",
+        "US-SEP-2611"
+       ],
+       "customers": [],
+       "pct": 0
+      },
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ]
+      }
+     ],
+     "rationale": "Removing the surcharge on all six open US orders and raising Harbor Ridge to 25% keeps the channel selling and matches the price-protection demands from both customer groups, against a US win factor of 0.99 and the risk of losing deals.",
+     "risk": "The 25% commission and the concessions cut margin on every open order from the EUR 1.10M base (21.8%), and with no temporary fitters Brno stays above the 400-hour tripwire, risking late shipments."
+    }
+   ],
+   "recommended": 1,
+   "chosen": 1,
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 456.0,
+    "service_lost_eur": 0,
+    "service_at_risk_eur": 346000,
+    "lost_on_price_pct": 27.0,
+    "us_win_factor": 1.02,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 37,
+    "sea_hires": "3/12",
+    "sea_hires_made": 3,
+    "gm_effect_12m_eur": -40162,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      0
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -120000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -150000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -15000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 456.0,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 94,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 37,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 27.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ]
+  },
+  {
+   "type": "round",
+   "n": 2,
+   "label": "Jan-Feb 2027"
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "brno_ops",
+   "name": "Brno plant (COO Aino Niemi's operations)",
+   "side": "inside",
+   "action": "temp_hire",
+   "says": "I am requesting temporary fitter contracts now, and I will not push the remaining fitters into overtime to cover the gap. I will report weekly against the 400-hour tripwire and protect delivery dates as far as the new hires allow.",
+   "why": "Temporary fitters add capacity that lasts past December without burning out the people we still have, though they take six weeks to become productive, so some delivery risk remains.",
+   "cites": [
+    "instruments.csv",
+    "brno_assembly_hours_weekly.csv",
+    "instrument_readings.csv",
+    "us_separator_orders_open.csv"
+   ],
+   "signal": "A temporary fitter contract request submitted to HR and a first weekly hours report against the 400-hour tripwire, with no overtime authorisation issued."
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "us_rivals",
+   "name": "US local rivals (Tallgrass, Bramwell, Keelson)",
+   "side": "outside",
+   "action": "lead_time_offer",
+   "says": "We are quoting firm 8-week US delivery with no EU tariff and no surcharge to the open-order customers now carrying Vireon's 10% surcharge or slipping dates, starting with the scheduled Q1 2027 orders. We will hold our own list prices steady while we do it.",
+   "why": "Vireon's surcharge and slipping dates are the clearest opening to win deals on speed and tariff-free pricing without starting a price war.",
+   "cites": [
+    "us_pipeline_deals.csv",
+    "events_log.csv",
+    "us_service_contract_renewals.csv"
+   ],
+   "signal": "Firm 8-week ship-date quotes appearing for the surcharged scheduled orders (US-SEP-2606 to 2611) in Vireon's pipeline."
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "sales_org",
+   "name": "Vireon sales organisation (sales director and regional teams)",
+   "side": "inside",
+   "action": "push_us_volume_discounts",
+   "says": "I'm offering US buyers volume discounts and surcharge waivers through Harbor Ridge to close bookings before year-end, since the 2027 plan pays on US growth and won't change until next fiscal year. Southeast Asia stays at standard flat-quota effort, not a push.",
+   "why": "My bonus is 60% weighted on US bookings growth through Harbor Ridge and the incentive plan holds for all of 2027, so volume discounts are what pay me.",
+   "cites": [
+    "Sales leadership bonus",
+    "US entry bonus",
+    "Distributor rebate (Harbor Ridge)",
+    "Southeast Asia quotas",
+    "New-market accelerator",
+    "Review (Leadership team)",
+    "The incentive plan was NOT changed in the December review; it holds for all of 2027."
+   ],
+   "signal": "Discount and surcharge-waiver approvals appearing on US quotes routed through Harbor Ridge, with US bookings rising while Southeast Asia quota activity stays flat."
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "harbor_ridge",
+   "name": "Harbor Ridge (US distributor)",
+   "side": "outside",
+   "action": "shift_to_local_brands",
+   "says": "Vireon has refused the margin support, so I will not carry the 10% surcharge on new US separator pipeline. I will quote our local brands on new price-sensitive US deals while honouring the protected orders already in assembly.",
+   "why": "Vireon's surcharge plus its refusal of margin support leaves my 23% commission on surcharged US separators worth less than losing the deals on price, while local brands can deliver without the surcharge.",
+   "cites": [
+    "us_lost_deals_price_share_monthly.csv",
+    "events_log.csv",
+    "us_pipeline_deals.csv",
+    "incentive_plan_2027.csv",
+    "harbor_ridge_monthly.csv"
+   ],
+   "signal": "New US separator quotes from Harbor Ridge start showing Tallgrass, Bramwell or Keelson units, and no new Vireon surcharged quotes are registered in the US pipeline."
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "sea_market",
+   "name": "Southeast Asia (Singapore team, distributors, regional rival)",
+   "side": "outside",
+   "action": "distributor_exclusivity_demand",
+   "says": "We are happy to grow with Vireon in Jakarta and Ho Chi Minh City, but before we commit volume we need written territorial exclusivity and a higher distributor margin, since our prices are already at par with local competitors. Until the EUR 6M push shows us a concrete sales team and support plan, we will hold new purchase commitments.",
+   "why": "With prices at par, tariffs of only 0-5%, and Vireon's hiring still incomplete, distributors would be taking on volume risk without margin or territory protection.",
+   "cites": [
+    "dosing_pump_market_annual.csv",
+    "tariff_schedule.csv",
+    "incentive_plan_2027.csv"
+   ],
+   "signal": "Jakarta and HCMC distributors send written requests for exclusivity and a revised margin schedule before placing any new 2027 purchase orders."
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "us_regulators",
+   "name": "US regulators and public funders (federal water funding, customs, municipal procurement)",
+   "side": "outside",
+   "action": "buy_america_enforcement",
+   "says": "I am holding the federally funded utility separator order until the Buy America waiver filed as US-SEP-2608 is reviewed, and I need the manufacturer's Buy America documentation for the Brno-built units before any release. The same requirement applies regardless of the surcharge or price protection offered to other customers.",
+   "why": "Brno-built separators on a federally funded utility project need a documented waiver before they can proceed, and Vireon's filing is pending review.",
+   "cites": [
+    "us_separator_orders_open.csv",
+    "customers.csv",
+    "sites.csv"
+   ],
+   "signal": "A written request from the utility's federal funding office for Buy America documentation and a hold on the federally funded order pending a decision on US-SEP-2608."
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "protect_customers",
+   "name": "The 4 customers who asked for price protection",
+   "side": "outside",
+   "action": "ask_protection",
+   "orders": [
+    {
+     "order": "US-SEP-2601",
+     "action": "ask_protection"
+    },
+    {
+     "order": "US-SEP-2603",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2604",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2605",
+     "action": "accept"
+    }
+   ],
+   "says": "Juniper Reach Poultry: we accept the protected price on the order in final assembly, but we need the protection confirmed in writing before we sign the renewal. Brindlemoor, Juniper Reach Wastewater and Rushholt: we accept the protection you granted on our orders, and we expect the renewals to follow on the same terms.",
+   "why": "Vireon has granted protection on 2603, 2604 and 2605 but not yet on 2601, so I need that one documented while the water and produce orders are already secured.",
+   "cites": [
+    "US-SEP-2601",
+    "US-SEP-2603",
+    "US-SEP-2604",
+    "US-SEP-2605",
+    "SC-US-045",
+    "SC-US-006"
+   ]
+  },
+  {
+   "type": "actor",
+   "round": 2,
+   "id": "other_customers",
+   "name": "The other 7 open-order customers",
+   "side": "outside",
+   "action": "delay",
+   "orders": [
+    {
+     "order": "US-SEP-2602",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2606",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2607",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2608",
+     "action": "delay"
+    },
+    {
+     "order": "US-SEP-2609",
+     "action": "delay"
+    },
+    {
+     "order": "US-SEP-2610",
+     "action": "delay"
+    },
+    {
+     "order": "US-SEP-2611",
+     "action": "delay"
+    }
+   ],
+   "says": "We accept the 10% surcharge on the orders that are already in assembly or shipping soon, but we need the later separator shipments held until price protection is documented in writing. Until then, we will not confirm the March ship dates, and we are asking for a revised schedule.",
+   "why": "I will pay the surcharge on near-term deliveries, but I will not take on the later orders at a 10% surcharge without price protection while rivals offer 8-week US delivery with no surcharge.",
+   "cites": [
+    "Harbor Ridge (US distributor)",
+    "The 4 customers who asked for price protection",
+    "The other 7 open-order customers",
+    "US local rivals (Tallgrass, Bramwell, Keelson)",
+    "Vireon responds"
+   ],
+   "signal": "A written request from our procurement team to Vireon's account managers asking for a revised ship date and written price-protection terms on the March separator orders, with no confirmation of those dates."
+  },
+  {
+   "type": "world",
+   "round": 2,
+   "surprises": [],
+   "notes": [
+    "Fenmoor Water Authority lets its service contract lapse (EUR 55,000/yr)",
+    "Brindlemoor Regional Water Utility lets its service contract lapse (EUR 108,000/yr)",
+    "Rushholt Produce Packers lets its service contract lapse (EUR 183,000/yr)"
+   ],
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 496.0,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 30.0,
+    "us_win_factor": 0.94,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 48,
+    "sea_hires": "6/12",
+    "sea_hires_made": 6,
+    "gm_effect_12m_eur": -406779,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -180000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -300000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -15000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 496.0,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 87,
+     "unit": "%",
+     "status": "weakened",
+     "fires": true,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 48,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 30.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ],
+   "flags": [
+    "Dec 2026: Buy America enforced on a funded utility project; EU-built equipment needs a waiver",
+    "Dec 2026: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Dec 2026: regional rival cuts prices in SEA",
+    "Jan-Feb 2027: Harbor Ridge steering new deals to local brands",
+    "Jan-Feb 2027: sales discounting to book US volume (incentive-driven), new-deal margins erode"
+   ]
+  },
+  {
+   "type": "company",
+   "round": 2,
+   "options": [
+    {
+     "label": "Mild: Document and Stabilise",
+     "actions": [
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ],
+       "customers": [],
+       "pct": 0,
+       "to": "us"
+      },
+      {
+       "action": "temp_hire",
+       "orders": [],
+       "customers": [],
+       "pct": 0,
+       "to": "us"
+      },
+      {
+       "action": "shift_budget",
+       "orders": [],
+       "customers": [],
+       "pct": 0,
+       "to": "split"
+      }
+     ],
+     "rationale": "Filing the Buy America waiver unlocks the held federal utility order, temporary Brno fitters keep US hours under the 400-hour tripwire without overtime, and a split budget funds Southeast Asia only in part until its team and support plan are concrete.",
+     "risk": "Price protection demands stay unanswered, so the four protection customers and the seven surcharged accounts may cancel or slip further while the waiver is pending (48% tariff-end probability gives no certainty)."
+    },
+    {
+     "label": "Middle: Protect the Book and Win Back Service",
+     "actions": [
+      {
+       "action": "concede_protection",
+       "orders": [
+        "US-SEP-2601"
+       ],
+       "customers": [
+        "juniper_reach_poultry",
+        "juniper_reach_wastewater",
+        "brindlemoor",
+        "rushholt"
+       ],
+       "pct": 0,
+       "to": "us"
+      },
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ],
+       "customers": [],
+       "pct": 0,
+       "to": "us"
+      },
+      {
+       "action": "service_discount",
+       "orders": [],
+       "customers": [
+        "fenmoor_water_authority",
+        "brindlemoor",
+        "rushholt_produce_packers"
+       ],
+       "pct": 10,
+       "to": "us"
+      }
+     ],
+     "rationale": "Granting protection to the four customers who asked secures the order in assembly and the renewals already signalled, the waiver clears the federal hold, and a renewal discount on the lapsed EUR 346,000/yr service contracts tries to recover that revenue.",
+     "risk": "Protection forgoes the 10% surcharge on those orders and the 10% renewal discount assumes a win-back rate not in the data, while the other seven accounts' hold on March dates remains open."
+    },
+    {
+     "label": "Bold: Match the Channel and Shift to US",
+     "actions": [
+      {
+       "action": "concede_protection",
+       "orders": [
+        "US-SEP-2601"
+       ],
+       "customers": [
+        "juniper_reach_poultry",
+        "juniper_reach_wastewater",
+        "brindlemoor",
+        "rushholt"
+       ],
+       "pct": 0,
+       "to": "us"
+      },
+      {
+       "action": "accept_hr_commission",
+       "orders": [],
+       "customers": [],
+       "pct": 25,
+       "to": "us"
+      },
+      {
+       "action": "shift_budget",
+       "orders": [],
+       "customers": [],
+       "pct": 0,
+       "to": "us"
+      }
+     ],
+     "rationale": "Raising Harbor Ridge commission to 25% and moving the spearhead budget to US growth directly counters the local rivals' firm 8-week delivery and no-surcharge offers while the 2027 plan rewards US growth.",
+     "risk": "Every open order's margin is cut by the higher commission, the US push adds to the EUR 300,000 discount cost already seen, and the federal order still cannot ship without the Buy America documentation."
+    }
+   ],
+   "recommended": 1,
+   "chosen": 1,
+   "metrics": {
+    "open_orders_margin_eur": 1104778,
+    "open_orders_margin_pct": 21.8,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 496.0,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 30.0,
+    "us_win_factor": 0.97,
+    "duty_pct": 15.0,
+    "tariff_end_prob": 48,
+    "sea_hires": "6/12",
+    "sea_hires_made": 6,
+    "gm_effect_12m_eur": -421779,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      244838
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -180000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -300000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -30000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 496.0,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 87,
+     "unit": "%",
+     "status": "weakened",
+     "fires": true,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 15.0,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 48,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 30.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ]
+  },
+  {
+   "type": "round",
+   "n": 3,
+   "label": "Mar-Apr 2027"
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "harbor_ridge",
+   "name": "Harbor Ridge (US distributor)",
+   "side": "outside",
+   "action": "shift_to_local_brands",
+   "says": "Vireon has refused the margin support, so I am not carrying the 10% surcharge on new US separator pipeline. I will quote our local brands on new price-sensitive US deals while I honour the protected orders already in assembly.",
+   "why": "With Vireon's US price gap and no commission relief, steering new price-sensitive deals to local brands protects my margin and keeps customers from walking to Tallgrass, Bramwell and Keelson.",
+   "cites": [
+    "us_lost_deals_price_share_monthly.csv",
+    "events_log.csv",
+    "us_pipeline_deals.csv",
+    "harbor_ridge_monthly.csv",
+    "incentive_plan_2027.csv"
+   ],
+   "signal": "Harbor Ridge quotes for new price-sensitive US deals come back under local-brand SKUs and no longer include the Vireon 10% surcharge."
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "brno_ops",
+   "name": "Brno plant (COO Aino Niemi's operations)",
+   "side": "inside",
+   "action": "temp_hire",
+   "says": "I am requesting temporary fitter contracts now and will not push the remaining fitters into overtime. I will report weekly against the 400-hour tripwire and protect delivery dates as far as the new hires allow.",
+   "why": "Temporary hires are the only option that restores assembly capacity without burning out the fitters I am responsible for, and the 6-week lead time is acceptable against the 8,120 planned hours.",
+   "cites": [
+    "instruments.csv",
+    "brno_assembly_hours_weekly.csv",
+    "instrument_readings.csv",
+    "us_separator_orders_open.csv"
+   ],
+   "signal": "Brno files temporary fitter contract requisitions and sends the first weekly hours report against the 400-hour tripwire to Aino Niemi."
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "sales_org",
+   "name": "Vireon sales organisation (sales director and regional teams)",
+   "side": "inside",
+   "action": "push_us_volume_discounts",
+   "says": "I'm offering US buyers volume discounts and surcharge waivers through Harbor Ridge to close bookings before year-end, because the 2027 plan pays on US growth and won't change until next fiscal year. Southeast Asia stays at standard flat-quota effort until the EUR 6M push comes with a real team and support plan.",
+   "why": "My 2027 pay is 60% tied to US bookings through Harbor Ridge and carries a 1.5x accelerator only in North America, so discounting US volume is what pays me this year, whatever the spearhead decision says.",
+   "cites": [
+    "Sales leadership bonus (Sales director)",
+    "New-market accelerator (Regional sales teams)",
+    "Southeast Asia quotas (Singapore, Jakarta and Ho Chi Minh City teams)",
+    "Review (Leadership team)",
+    "Distributor rebate (Harbor Ridge)"
+   ],
+   "signal": "Harbor Ridge sends US buyers quotes with volume discounts and surcharge waivers, and the discounted US bookings are logged before year-end."
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "us_rivals",
+   "name": "US local rivals (Tallgrass, Bramwell, Keelson)",
+   "side": "outside",
+   "action": "lead_time_offer",
+   "says": "We are offering firm 8-week US delivery with no EU tariff and no surcharge to the delayed open-order customers, starting with Hazelwick, Mistlewick, Kestrelmere and Hollinwick Poultry, and we will hold our list prices steady. Our quotes will name a committed ship date in writing.",
+   "why": "Vireon's slipped Q1-Q2 2027 separator dates and 10% surcharge are the clearest openings, and a firm, shorter lead time with no tariff is our strongest offer without cutting our own margin.",
+   "cites": [
+    "us_pipeline_deals.csv",
+    "events_log.csv",
+    "us_service_contract_renewals.csv"
+   ],
+   "signal": "Quote requests and firm 8-week delivery proposals reaching the delayed-state US-SEP-2608, 2609, 2610 and 2611 buyers, with no surcharge included."
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "us_regulators",
+   "name": "US regulators and public funders (federal water funding, customs, municipal procurement)",
+   "side": "outside",
+   "action": "buy_america_enforcement",
+   "says": "The federally funded utility separator order stays on hold while we review waiver US-SEP-2608 and the compliance proof Vireon sent, and we will not release any Brno-built unit on that project until the Buy America documentation is verified. Surcharges and price protection for other customers do not change this requirement.",
+   "why": "Federal water funding requires Buy America compliance for manufactured equipment, and the EU-built units can't be released until the waiver and documentation are verified.",
+   "cites": [
+    "us_separator_orders_open.csv",
+    "customers.csv",
+    "sites.csv"
+   ],
+   "signal": "The utility's separator order remains on hold with US-SEP-2608 marked 'under review,' and Vireon gets a written request for further Brno Buy America documentation before any release."
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "sea_market",
+   "name": "Southeast Asia (Singapore team, distributors, regional rival)",
+   "side": "outside",
+   "action": "distributor_exclusivity_demand",
+   "says": "We are glad to grow with Vireon in Jakarta and Ho Chi Minh City, but we will not commit purchase volume until we have written territorial exclusivity and a higher distributor margin. Our prices are already at par with local competitors, so a EUR 6M push without those terms gives us no reason to hold more stock.",
+   "why": "Vireon has refused exclusivity and margin, so our distributors have no economic reason to commit volume while the price gap to local rivals is already closed.",
+   "cites": [
+    "tariff_schedule.csv",
+    "dosing_pump_market_annual.csv",
+    "incentive_plan_2027.csv"
+   ],
+   "signal": "Jakarta and Ho Chi Minh City distributors place no new purchase orders, and the Singapore team does not confirm any SEA volume commitment before the exclusivity terms are documented in writing."
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "protect_customers",
+   "name": "The 4 customers who asked for price protection",
+   "side": "outside",
+   "action": "accept",
+   "orders": [
+    {
+     "order": "US-SEP-2601",
+     "action": "ask_protection"
+    },
+    {
+     "order": "US-SEP-2603",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2604",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2605",
+     "action": "accept"
+    }
+   ],
+   "says": "Vireon has granted price protection on all four orders, so we accept the protected terms on 2603, 2604 and 2605. We need the protection on US-SEP-2601 confirmed in writing before we sign the SC-US-045 renewal.",
+   "why": "Protection has been granted on all four orders, so accepting secures budget certainty and delivery dates, while the one open item is the written confirmation that Juniper Reach needs before renewing.",
+   "cites": [
+    "US-SEP-2601",
+    "US-SEP-2603",
+    "US-SEP-2604",
+    "US-SEP-2605",
+    "SC-US-045",
+    "Juniper Reach Poultry: we accept the protected price on the order in final assembly, but we need the protection confirmed in writing before we sign the renewal.",
+    "Brindlemoor, Ju"
+   ]
+  },
+  {
+   "type": "actor",
+   "round": 3,
+   "id": "other_customers",
+   "name": "The other 7 open-order customers",
+   "side": "outside",
+   "action": "delay",
+   "orders": [
+    {
+     "order": "US-SEP-2602",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2606",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2607",
+     "action": "accept"
+    },
+    {
+     "order": "US-SEP-2608",
+     "action": "delay"
+    },
+    {
+     "order": "US-SEP-2609",
+     "action": "delay"
+    },
+    {
+     "order": "US-SEP-2610",
+     "action": "delay"
+    },
+    {
+     "order": "US-SEP-2611",
+     "action": "delay"
+    }
+   ],
+   "says": "We accept the 10% surcharge on the orders already in assembly or shipping soon, but we will not confirm the later separator shipments until price protection is documented in writing. Please send a revised schedule for the May ship dates and we will decide once we see the paperwork.",
+   "why": "I will accept the surcharge where product is already moving, but I will hold the later orders until Vireon documents protection, since Vireon has refused it on three of them and rivals are offering firm 8-week delivery without the surcharge.",
+   "cites": [
+    "US separator open-orders list",
+    "Customer statements from last round (other 7 open-order customers)",
+    "Harbor Ridge statement",
+    "US local rivals statement ("
+   ]
+  },
+  {
+   "type": "world",
+   "round": 3,
+   "surprises": [
+    "US and EU announce a tariff deal: duty on EU process equipment back to 5% (prediction market had it at 51%). The spearhead proposal's revisit trigger is near."
+   ],
+   "notes": [],
+   "metrics": {
+    "open_orders_margin_eur": 1764268,
+    "open_orders_margin_pct": 34.7,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 500,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 33.0,
+    "us_win_factor": 0.89,
+    "duty_pct": 5.0,
+    "tariff_end_prob": 51,
+    "sea_hires": "9/12",
+    "sea_hires_made": 9,
+    "gm_effect_12m_eur": 27711,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      904328
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -240000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -450000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -30000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 500,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 90,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 5.0,
+     "unit": "%",
+     "status": "not holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 51,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 33.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ],
+   "flags": [
+    "Dec 2026: Buy America enforced on a funded utility project; EU-built equipment needs a waiver",
+    "Dec 2026: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Dec 2026: regional rival cuts prices in SEA",
+    "Jan-Feb 2027: Harbor Ridge steering new deals to local brands",
+    "Jan-Feb 2027: sales discounting to book US volume (incentive-driven), new-deal margins erode",
+    "Mar-Apr 2027: Harbor Ridge steering new deals to local brands",
+    "Mar-Apr 2027: sales discounting to book US volume (incentive-driven), new-deal margins erode"
+   ]
+  },
+  {
+   "type": "company",
+   "round": 3,
+   "options": [
+    {
+     "label": "Hold the line, protect 2601 only",
+     "actions": [
+      {
+       "action": "concede_protection",
+       "orders": [
+        "US-SEP-2601"
+       ],
+       "customers": []
+      },
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ],
+       "customers": []
+      },
+      {
+       "action": "hold",
+       "orders": [],
+       "customers": []
+      }
+     ],
+     "rationale": "Gives the one protection the SC-US-045 renewal needs, files the Buy America waiver for the federal order (about EUR 15k advisers), and keeps the EUR 6M budget and Brno staffing unchanged, so no new spend beyond the waiver and protection.",
+     "risk": "Brno already runs at 500 US hours a week against the 400-hour tripwire with no added fitters, so delivery dates on the other open orders may slip and the 7 open-order customers may keep withholding later shipments."
+    },
+    {
+     "label": "Split budget, gated spend, temp fitters (recommended)",
+     "actions": [
+      {
+       "action": "shift_budget",
+       "orders": [],
+       "customers": [],
+       "to": "split"
+      },
+      {
+       "action": "apply_waiver",
+       "orders": [
+        "US-SEP-2608"
+       ],
+       "customers": []
+      },
+      {
+       "action": "temp_hire",
+       "orders": [],
+       "customers": []
+      }
+     ],
+     "rationale": "With the duty back to 5% the 10% surcharge and the EUR 450k discount spend lose their case, so splitting the spearhead funds Southeast Asia only where the Singapore team's exclusivity and margin terms are met while US capacity and compliance get protected, and temp fitters bring Brno back toward the 400-hour tripwire.",
+     "risk": "Southeast Asia will not commit volume without written exclusivity and higher distributor margin, so a split budget may fund sea activity that does not convert and may still leave US rivals (Tallgrass, Bramwell, Keelson) winning the delayed customers."
+    },
+    {
+     "label": "All-in Southeast Asia, reject open demands",
+     "actions": [
+      {
+       "action": "shift_budget",
+       "orders": [],
+       "customers": [],
+       "to": "sea"
+      },
+      {
+       "action": "reject_demands",
+       "orders": [
+        "US-SEP-2601"
+       ],
+       "customers": []
+      },
+      {
+       "action": "temp_hire",
+       "orders": [],
+       "customers": []
+      }
+     ],
+     "rationale": "Puts the full EUR 6M behind the sales director's proposal and forgoes the US discount and surcharge spend entirely, letting Brno's temp hires absorb the existing US backlog without new commitments.",
+     "risk": "Rejecting the 2601 price protection puts the SC-US-045 renewal at risk, and Southeast Asia has not agreed to commit purchase volume without exclusivity and a higher distributor margin, so the EUR 6M may produce no orders before the tariff revisit trigger."
+    }
+   ],
+   "recommended": 1,
+   "chosen": 1,
+   "metrics": {
+    "open_orders_margin_eur": 1764268,
+    "open_orders_margin_pct": 34.7,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 500,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 33.0,
+    "us_win_factor": 0.91,
+    "duty_pct": 5.0,
+    "tariff_end_prob": 51,
+    "sea_hires": "9/6",
+    "sea_hires_made": 9,
+    "gm_effect_12m_eur": -297289,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      904328
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -300000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -450000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -45000
+     ],
+     [
+      "Budget switch: sunk hiring and fair commitments (assumption)",
+      -250000
+     ]
+    ]
+   },
+   "tripwires": [
+    {
+     "id": "brno-assembly-hours",
+     "value": 500,
+     "unit": "h/week",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit Brno decision below 400 h/week"
+    },
+    {
+     "id": "renewals",
+     "value": 90,
+     "unit": "%",
+     "status": "holding",
+     "fires": false,
+     "rule": "Revisit renewal pricing below 90%"
+    },
+    {
+     "id": "us-duty-rate",
+     "value": 5.0,
+     "unit": "%",
+     "status": "not holding",
+     "fires": false,
+     "rule": "Revisit spearhead if duty below 5%"
+    },
+    {
+     "id": "tariffs-end-probability",
+     "value": 51,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead above 70%"
+    },
+    {
+     "id": "lost-on-price",
+     "value": 33.0,
+     "unit": "%",
+     "status": "weakened",
+     "fires": false,
+     "rule": "Revisit spearhead below 20%"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "final": {
+    "open_orders_margin_eur": 1764268,
+    "open_orders_margin_pct": 34.7,
+    "orders_cancelled": 0,
+    "orders_cancelled_eur": 0,
+    "late_orders": [],
+    "brno_us_hours_week": 500,
+    "service_lost_eur": 346000,
+    "service_at_risk_eur": 0,
+    "lost_on_price_pct": 33.0,
+    "us_win_factor": 0.91,
+    "duty_pct": 5.0,
+    "tariff_end_prob": 51,
+    "sea_hires": "9/6",
+    "sea_hires_made": 9,
+    "gm_effect_12m_eur": -297289,
+    "gm_breakdown": [
+     [
+      "Margin on open orders vs hold",
+      904328
+     ],
+     [
+      "Service gross margin lost",
+      -156617
+     ],
+     [
+      "Temporary fitters at Brno (assumption EUR 60k per batch)",
+      -300000
+     ],
+     [
+      "Sales discounts to book US volume (assumption EUR 150k per round)",
+      -450000
+     ],
+     [
+      "Waiver / exclusion filing and compliance proof (assumption)",
+      -45000
+     ],
+     [
+      "Budget switch: sunk hiring and fair commitments (assumption)",
+      -250000
+     ]
+    ]
+   },
+   "usage": {
+    "calls": 114,
+    "cost": 0.07020410000000003
+   }
+  }
+ ]
+}

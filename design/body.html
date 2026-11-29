@@ -1,0 +1,51 @@
+<header class="hero"><div class="in"><div><div class="brand">Vireon <b>War Room</b></div><h1>See the response before you move</h1><p class="tag">Play the move against the people who will answer it, before you commit.</p><p class="meta">Case date 23 Nov 2026. AI actors react, code keeps the numbers.</p><a class="go" href="#s2b">Predict first, then press Replay<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4 9.5 9 14.5 14 9.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></div>
+<figure class="plate"><div class="rchart mini" id="chart0" role="img" aria-label="Response chart: three rounds across, the actors down, Vireon in the middle. A line is drawn for each answer."></div><figcaption><b>The response chart.</b> The move leaves Vireon, the answers come back, three rounds. <span class="key" style="border-color:var(--out)"></span>outside the company <span class="key" style="border-color:var(--in);margin-left:10px"></span>inside the company. <span id="chartstate">Dashed lines are not played yet.</span></figcaption></figure></div></header>
+<nav class="steps" aria-label="Session steps"><ol><li><a href="#s1"><b>1</b>What the data says</a></li><li><a href="#s2"><b>2</b>Pick a move</a></li><li><a href="#s2b"><b>2b</b>Predict first</a></li><li><a href="#s3"><b>3</b>Watch who answers</a></li><li><a href="#s4"><b>4</b>The brief</a></li><li><a href="#s5"><b>5</b>Robust or one-off?</a></li><li><a href="#s6"><b>6</b>What flips it</a></li><li class="end"><a href="#walkh"><b>7</b>Walk out with one page</a></li></ol></nav>
+<main>
+<h2 id="s1"><span class="n">1<span class="sep"> &middot;</span></span> Before you move: what your own data already says<span class="lg"><i></i>high severity<i></i>medium severity</span></h2>
+<div id="scan" class="grid scan"></div>
+
+<h2 id="s2"><span class="n">2<span class="sep"> &middot;</span></span> Choose the move to rehearse</h2>
+<div class="card controls">
+ <label>US tariff response<select id="tariff"></select></label>
+ <label>Surcharge %<input id="pct" type="number" value="10" min="0" max="20" style="width:80px"></label>
+ <label>2027 spearhead (EUR 6M)<select id="spear"></select></label>
+ <label>Who answers for Vireon<select id="mode"><option value="auto">AI leadership proposes and picks</option><option value="human">Our team picks each round</option></select></label>
+ <label>World seed<input id="seed" type="number" value="7" style="width:70px"></label>
+ <button class="primary" id="run">Play 3 rounds</button>
+ <span style="flex:1"></span>
+ <label>Replay a saved run<select id="saved"></select></label><button id="replay">Replay</button>
+</div>
+<p class="small muted legend"><span style="color:var(--out)">&#9632; outside the company</span><span style="color:var(--in)">&#9632; inside the company</span>Each actor sees only what it would see, cites its sources and names the first signal you could observe. Margins, hours and renewals are computed in code from the case CSVs; the referee blocks reactions the data does not allow.</p>
+
+<h2 id="s2b"><span class="n">2b<span class="sep"> &middot;</span></span> What do you expect? Predict first, then reveal</h2>
+<div class="card" id="predict"><p class="small">Before you press Play or Replay, each person in the room says what they expect five actors to do. After the run, a blind-spots card shows where the team was wrong or split, against this run and against every saved run under three AI model families. No AI calls.</p>
+<label>Who is answering (comma-separated names)<input id="who" value="The room" style="width:320px"></label> <span class="small muted" id="predmove"></span><div id="predq"></div></div>
+
+<h2 id="s3"><span class="n">3<span class="sep"> &middot;</span></span> The simulation</h2>
+<div class="rchart" id="chart1" role="img" aria-label="Response chart of this run: one line per answer, by round."></div>
+<div class="board"><div id="rounds"><div class="empty"><b>Press Replay to watch three rounds (no AI cost), or Play for a live run</b><span>The distributor, the customers, US rivals, US regulators, the Southeast Asia hiring market, the Brno plant and Vireon&rsquo;s own sales force answer the move, round by round. A live run takes about a minute.</span></div></div>
+<aside class="card"><div class="small muted" id="movetxt">-</div><h3 style="margin:10px 0 4px">World state</h3><div id="metrics"></div>
+<h3 style="margin:14px 0 4px">Tripwires (your instruments)</h3><div id="tw"></div>
+<h3 style="margin:14px 0 4px">Risks raised by actors</h3><ul class="flags" id="flags"></ul></aside></div>
+<div id="blind"></div>
+
+<h2 id="s4"><span class="n">4<span class="sep"> &middot;</span></span> Compare the alternatives and get the leadership brief</h2>
+<div class="card"><div id="pick" class="small"></div><button class="primary" id="synth" style="margin-top:8px">Compare selected runs</button> <span id="synthst" class="muted small"></span>
+<div class="small" style="margin-top:8px">or open a saved brief (offline): <select id="briefs"></select> <button id="openbrief">Open</button></div></div>
+<div id="brief"></div>
+
+<h2 id="s5"><span class="n">5<span class="sep"> &middot;</span></span> Robust or one-off? Each move replayed with several seeds</h2>
+<p class="small muted">One run is one story. Seeds change the surprises and how actors sample their choices. A reaction that shows up in most seeds is a response to the move; one that shows up once is noise. Built with <code>python robust.py --seeds 5</code>.</p>
+<div id="tie"></div><div id="custtest"></div><div id="budget"></div><div id="chains"></div>
+<details class="more"><summary>The detail behind the cards: per-move reactions over seeds, the cross-model tables and the rewind test</summary>
+<div id="ens"><p class="muted small">No ensemble yet.</p></div>
+<div id="xmodel"></div></details>
+<h2 id="s6"><span class="n">6<span class="sep"> &middot;</span></span> What would have to be true? Where the ranking flips</h2>
+<p class="small muted">Most of the money gap between moves comes from labelled assumption costs. Code (no AI) scales one assumption at a time in every logged run and finds where the leader changes. A move that stays ahead from x0 to x4 is robust to that assumption. Built with <code>python flip.py</code>. This table is the first look: seeds 1 to 5, Claude Haiku actors only. The decision rests on the 20-seed, three-family tie card in section 5, where the plain surcharge has the largest worst regret of the price moves and, with no deal, US assembly would need a setup cost of about a third to a half of our assumed EUR 600k to beat holding prices.</p>
+<div id="flip"><p class="muted small">No flip analysis yet.</p></div>
+<h2 id="walkh"><span class="n">7<span class="sep"> &middot;</span></span> Walk out with: the page for the December review</h2>
+<p class="small muted">Built by <code>python claims.py</code> from the same checked numbers as the write-up (<code>runs/walkout.json</code>); nothing typed. Printing the page prints only this card.</p>
+<div id="walk"><p class="muted small">Run <code>python claims.py</code> to build the card.</p></div>
+<footer><span><b>Vireon War Room</b>. See the response before you move.</span><span>Team milk, PromptHack 05, Atenos challenge. Saved runs replay with no AI calls.</span></footer>
+</main>
