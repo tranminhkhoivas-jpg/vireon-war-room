@@ -34,11 +34,11 @@ Our first headline, on 5 seeds, flipped at 20 seeds, so every number in steps 1 
 
 **Cover photo:** `atenos-strategy/screenshots/cover-viewport.png` (section 1, readable as a thumbnail; `walk-out.png` is the conclusion card if you prefer it, but its text is small at card size).
 
-**Demo video:** `atenos-strategy/screenshots/demo.mp4` (about 2 min 20 s, captioned, with quiet music and sound effects; an animated story of the problem, a walkthrough of the app, then why it beats other approaches). If the hub only takes a link, upload it yourself (for example as an unlisted video) and paste the link.
+**Demo video:** `atenos-strategy/screenshots/demo.mp4` (about 2 min 20 s, captioned, with quiet music and sound effects; an animated story of the problem, a walkthrough of the app, then why it beats other approaches). Hosted link below.
 
 **Slides:** `atenos-strategy/polish/slides.pdf` (10 slides, frames from the video).
 
-**Public repo and hosted demo:** not published yet. A clean copy (no keys, no `.env`) with a keyless static demo for GitHub Pages is ready; the public push needs your OK.
+**Public repo and hosted demo:** repo https://github.com/tranminhkhoivas-jpg/vireon-war-room; live demo (no key, Replay and saved briefs) https://tranminhkhoivas-jpg.github.io/vireon-war-room/demo/; video https://tranminhkhoivas-jpg.github.io/vireon-war-room/polish/demo-final.mp4; slides https://tranminhkhoivas-jpg.github.io/vireon-war-room/polish/slides.pdf.
 
 **Code for the judges:** attach `atenos-strategy/vireon-war-room.zip` (about 48 MB: code, saved runs, case files, screenshots, video). Unzip, then `python atenos-strategy/warroom/server.py` and open http://localhost:8765. Needs only Python 3.11; replays, saved briefs and all checks work with no key. Tested from a fresh unzip: the claim check (`python atenos-strategy/warroom/claims.py`) passes.
 
